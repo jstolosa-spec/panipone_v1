@@ -1,0 +1,17 @@
+# Local environment / secrets
+/config/config.php
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# PHP build artefacts
+/vendor/
+composer.lock

@@ -1,0 +1,7 @@
+# Redirect all requests into the public/ directory when the project is
+# served from the repository root rather than configuring DocumentRoot to /public.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
