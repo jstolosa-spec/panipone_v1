@@ -1,0 +1,6 @@
+{
+  "name": "PanipOne",
+  "description": "An intelligent web-based Barangay Management System for Barangay Panipuan, featuring resident management, local service marketplace, IoT-based facial recognition attendance, and AI-powered assistance.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
