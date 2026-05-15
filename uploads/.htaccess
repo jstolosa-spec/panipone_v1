@@ -1,0 +1,5 @@
+# Prevent direct PHP execution inside the uploads directory.
+<FilesMatch "\.(php|phtml|phar|phps|cgi|pl|py)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes
