@@ -10,6 +10,8 @@ USE `panipone`;
 -- -----------------------------------------------------
 -- Table: users
 -- -----------------------------------------------------
+DROP TABLE IF EXISTS `messages`;
+DROP TABLE IF EXISTS `directory_reviews`;
 DROP TABLE IF EXISTS `notifications`;
 DROP TABLE IF EXISTS `files`;
 DROP TABLE IF EXISTS `incident_reports`;
@@ -27,6 +29,7 @@ CREATE TABLE `users` (
   `email` VARCHAR(150) DEFAULT NULL,
   `phone` VARCHAR(30) DEFAULT NULL,
   `address` VARCHAR(255) DEFAULT NULL,
+  `bio` TEXT DEFAULT NULL,
   `birthdate` DATE DEFAULT NULL,
   `gender` ENUM('male','female','other') DEFAULT NULL,
   `role` ENUM('admin','secretary','kagawad','captain','tanod','resident') NOT NULL DEFAULT 'resident',
@@ -171,6 +174,47 @@ CREATE TABLE `notifications` (
   PRIMARY KEY (`id`),
   KEY `fk_notif_user` (`user_id`),
   CONSTRAINT `fk_notif_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------
+-- Table: messages (direct messaging between users)
+-- -----------------------------------------------------
+CREATE TABLE `messages` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `sender_id` INT UNSIGNED NOT NULL,
+  `recipient_id` INT UNSIGNED NOT NULL,
+  `subject` VARCHAR(180) DEFAULT NULL,
+  `body` TEXT NOT NULL,
+  `related_type` ENUM('directory','business','general') NOT NULL DEFAULT 'general',
+  `related_id` INT UNSIGNED DEFAULT NULL,
+  `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+  `parent_id` INT UNSIGNED DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `fk_msg_sender` (`sender_id`),
+  KEY `fk_msg_recipient` (`recipient_id`),
+  KEY `fk_msg_parent` (`parent_id`),
+  CONSTRAINT `fk_msg_sender` FOREIGN KEY (`sender_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_msg_recipient` FOREIGN KEY (`recipient_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_msg_parent` FOREIGN KEY (`parent_id`) REFERENCES `messages` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------
+-- Table: directory_reviews (ratings on a service provider)
+-- -----------------------------------------------------
+CREATE TABLE `directory_reviews` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `provider_id` INT UNSIGNED NOT NULL,
+  `reviewer_id` INT UNSIGNED NOT NULL,
+  `rating` TINYINT UNSIGNED NOT NULL,
+  `comment` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_reviewer_provider` (`provider_id`, `reviewer_id`),
+  KEY `fk_rv_reviewer` (`reviewer_id`),
+  CONSTRAINT `fk_rv_provider` FOREIGN KEY (`provider_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_rv_reviewer` FOREIGN KEY (`reviewer_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `chk_rating` CHECK (`rating` BETWEEN 1 AND 5)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------

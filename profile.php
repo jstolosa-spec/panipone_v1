@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email = trim($_POST['email'] ?? '');
         $phone = trim($_POST['phone'] ?? '');
         $addr = trim($_POST['address'] ?? '');
+        $bio = trim($_POST['bio'] ?? '');
         $birth = $_POST['birthdate'] ?? '';
         $gender = $_POST['gender'] ?? '';
 
@@ -28,10 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try { $img = handle_upload('profile_image', 'profiles', ALLOWED_IMG); }
         catch (RuntimeException $e) { flash('error',$e->getMessage()); redirect('profile.php'); }
 
-        $sql = 'UPDATE users SET full_name = :n, email = :e, phone = :p, address = :a, birthdate = :b, gender = :g';
+        $sql = 'UPDATE users SET full_name = :n, email = :e, phone = :p, address = :a, bio = :bio, birthdate = :b, gender = :g';
         $params = [
             ':n'=>$full, ':e'=>$email ?: null, ':p'=>$phone ?: null,
-            ':a'=>$addr ?: null, ':b'=>$birth ?: null,
+            ':a'=>$addr ?: null, ':bio'=>$bio ?: null, ':b'=>$birth ?: null,
             ':g'=>in_array($gender,['male','female','other'],true) ? $gender : null,
             ':id'=>$user['id']
         ];
@@ -115,6 +116,10 @@ include __DIR__ . '/includes/header.php';
         <div class="sm:col-span-2">
           <label class="block text-sm font-medium text-slate-700 mb-1">Address</label>
           <input name="address" value="<?= e($user['address']) ?>" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-sm font-medium text-slate-700 mb-1">Short bio</label>
+          <textarea name="bio" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="Tell the community about yourself, your skills, what you do…"><?= e($user['bio'] ?? '') ?></textarea>
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Birthdate</label>

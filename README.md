@@ -32,6 +32,10 @@ In XAMPP Control Panel, start **Apache** and **MySQL**.
 
 This creates the `panipone` database and all tables.
 
+> **Already imported an earlier version?** Run
+> `database/migrate_v2_messaging.sql` in phpMyAdmin to add the new
+> `messages`, `directory_reviews` tables and the `users.bio` column.
+
 ### 1.4 Configure database credentials (optional)
 
 The defaults in `config/database.php` work with stock XAMPP:
@@ -94,6 +98,8 @@ panipone_v1/
 ├── incidents.php              ← Tanod incident reports + review
 ├── users.php                  ← admin user management
 ├── analytics.php              ← captain / admin analytics
+├── messages.php               ← direct messages / inquiries
+├── view_user.php              ← public profile + ratings + reviews
 ├── profile.php                ← edit own profile + change password
 ├── notifications.php          ← in-app notifications
 │
@@ -160,6 +166,12 @@ panipone_v1/
   (zero-dependency CSS bar charts).
 - 🔍 **Search & filter** on every list page (announcements, directory,
   businesses, documents, incidents, users).
+- 💬 **Direct messaging & inquiries** — residents can contact service
+  providers, send inquiries, or follow up on requests from inside the
+  portal. Threaded replies are supported.
+- ⭐ **Public profiles + ratings** — each user has a profile page
+  (`view_user.php?id=N`) that lists their directory posts, businesses,
+  and community ratings (1–5 stars + comment).
 - 🧱 **Reusable components** — header / sidebar / footer partials, shared
   helper functions, consistent badge & button styling.
 

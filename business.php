@@ -157,16 +157,28 @@ include __DIR__ . '/includes/header.php';
             <?php if (!empty($r['address'])): ?><div class="flex items-center gap-2"><i class="lucide lucide-map-pin"></i> <?= e($r['address']) ?></div><?php endif; ?>
             <?php if (!empty($r['contact'])): ?><div class="flex items-center gap-2"><i class="lucide lucide-phone"></i> <?= e($r['contact']) ?></div><?php endif; ?>
             <?php if (!empty($r['hours'])): ?><div class="flex items-center gap-2"><i class="lucide lucide-clock"></i> <?= e($r['hours']) ?></div><?php endif; ?>
-            <div class="flex items-center gap-2"><i class="lucide lucide-user"></i> <?= e($r['full_name']) ?></div>
+            <a href="<?= url('view_user.php?id=' . (int)$r['user_id']) ?>" class="flex items-center gap-2 hover:text-brand-700 font-medium text-slate-700">
+              <i class="lucide lucide-user"></i> <?= e($r['full_name']) ?>
+            </a>
           </div>
-          <?php if ($user['role'] === 'admin' || (int)$r['user_id'] === (int)$user['id']): ?>
-            <form method="post" class="mt-3 self-end" data-confirm="Delete this listing?">
-              <?= csrf_field() ?>
-              <input type="hidden" name="action" value="delete">
-              <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-              <button class="text-sm text-red-600 hover:underline inline-flex items-center gap-1"><i class="lucide lucide-trash-2"></i> Delete</button>
-            </form>
-          <?php endif; ?>
+          <div class="mt-4 flex gap-2 flex-wrap">
+            <a href="<?= url('view_user.php?id=' . (int)$r['user_id']) ?>" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-200">
+              <i class="lucide lucide-user"></i> View owner
+            </a>
+            <?php if ((int)$r['user_id'] !== (int)$user['id']): ?>
+              <a href="<?= url('messages.php?to=' . (int)$r['user_id'] . '&related_type=business&related_id=' . (int)$r['id'] . '&subject=' . urlencode('Inquiry: ' . $r['business_name'])) ?>" class="inline-flex items-center gap-1 rounded-lg bg-brand-600 text-white px-3 py-1.5 text-xs font-semibold hover:bg-brand-700 shadow shadow-brand-500/30">
+                <i class="lucide lucide-message-circle"></i> Contact
+              </a>
+            <?php endif; ?>
+            <?php if ($user['role'] === 'admin' || (int)$r['user_id'] === (int)$user['id']): ?>
+              <form method="post" class="ml-auto" data-confirm="Delete this listing?">
+                <?= csrf_field() ?>
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                <button class="text-xs text-red-600 hover:underline inline-flex items-center gap-1"><i class="lucide lucide-trash-2"></i></button>
+              </form>
+            <?php endif; ?>
+          </div>
         </div>
       </article>
     <?php endforeach; endif; ?>
